@@ -14,7 +14,7 @@ Use Node.js 24, npm, Google Chrome and the two dependency lockfiles. See the [RE
 | Dependency audit | npm audit in both packages reported 0 known vulnerabilities including dev dependencies at the time of testing. |
 | Live local checks | HTTP 200 for the React root, API /health and /api/posts. All three original post IDs matched after the local API and MongoDB restart. |
 | Production guard | Starting with production mode and the local development configuration exited 1 without logging secrets. |
-| Hosted environments | Not deployed or tested. |
+| Hosted environments | See production verification below. |
 
 ### Browser test coverage
 
@@ -40,5 +40,11 @@ Use Node.js 24, npm, Google Chrome and the two dependency lockfiles. See the [RE
 
 API identity is taken from verified JWT claims and a current database user. The client cannot choose the author, password hash, publication timestamp or slug. Profile writes allow only name, bio and avatar URL. Public reads select safe author fields. Authorization is enforced independently of CORS. The API sets no-store and nosniff headers. Browser hosting headers restrict scripts and frames. Never put a signing key in VITE variables.
 
-JWT storage, browser-side image requests, per-process throttling, legacy dates and non-paginated post lists are documented in the README. npm audit is a point-in-time dependency check. No hosted application, external security assessment, cross-browser device lab or production database was used.
+JWT storage, browser-side image requests, per-process throttling, legacy dates and non-paginated post lists are documented in the README. npm audit is a point-in-time dependency check. The local suite used an isolated database. No independent security assessment or cross-browser device lab was used.
 
+
+## Production verification
+
+Chrome passed one two-account workflow in 1.6 minutes against the Vercel frontend and Render API linked in the README, using the separate Hashnode Atlas cluster. The temporary runner adapted the first workflow in client/e2e/workflow.spec.js for the production origins, longer network timeouts and live authorization checks. It checked 11 page states at 1440 and 390 pixels for overflow and selected axe rules. The local suite still targets isolated servers.
+
+Registration, duplicate registration, incorrect password, login, session restoration, draft creation and privacy, editing, publishing, settings, search, tag filtering, Markdown highlighting, public profile privacy, mobile navigation, deletion, logout and protected redirects passed. The second account received 403 for both PUT and DELETE. The deleted article returned a not-found page. Two test accounts and the JavaScript tag may remain. The health endpoint returned 200 with the expected production CORS origin.

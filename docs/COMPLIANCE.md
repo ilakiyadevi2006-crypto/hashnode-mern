@@ -1,6 +1,6 @@
 # Hashnode PRD compliance and grading evidence
 
-Scope covers the approved 14-page capstone PRD, sections 2.1 and 3–9. This is a local acceptance record. The instructor assigns points. There is no awarded or estimated total.
+Scope covers the approved 14-page capstone PRD, sections 2.1 and 3–9. This record covers local verification and a production browser run. The instructor assigns points. There is no awarded or estimated total.
 
 ## Four baseline gates
 
@@ -38,9 +38,9 @@ Scope covers the approved 14-page capstone PRD, sections 2.1 and 3–9. This is 
 | Markdown and code | 15 | [Browser tests](../client/e2e/workflow.spec.js) verify preview, rendered emphasis, highlighted spans, raw HTML suppression, unsafe link handling and image failure. The highlighter registers a limited language set. |
 | Tags and public feed | 15 | API and browser tests cover search, topic filtering, draft exclusion, counts and publication order. |
 | API design and code quality | 15 | Routes, controllers, middleware, schemas, lockfiles, environment examples and regression suites are present. The repository had no prior commits to evaluate. |
-| UI/UX and responsiveness | 10 | Five-width checks, accessibility scans, keyboard and mobile drawer tests, [actual screenshots](screenshots). Browser coverage is limited to local Chrome. |
-| Deployment | 5 | Configuration prepared. No public release or live acceptance evidence yet. |
+| UI/UX and responsiveness | 10 | Five-width checks, accessibility scans, keyboard and mobile drawer tests, [actual screenshots](screenshots). Browser coverage is limited to Chrome. |
+| Deployment | 5 | [Production frontend](https://hashnode-mern-liart.vercel.app/) and [API](https://hashnode-api-qg3d.onrender.com/api/posts) verified with Atlas. See [production tests](TESTING.md#production-verification). |
 
-## Remaining acceptance gate
+## Submission
 
-After approval, create or connect the repository and hosting accounts, configure Atlas and service variables, deploy both services and repeat the production smoke checks in the [deployment guide](../README.md#deployment). The live-link criterion is pending.
+Submit the production links and the private repository URL. Ensure the evaluator has access or supply a source archive. Include this checklist, the test report and the screenshots. Exclude secrets and database credentials.

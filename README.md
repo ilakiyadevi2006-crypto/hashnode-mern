@@ -1,5 +1,7 @@
 # Hashnode · Developer publishing platform
 
+[Live application](https://hashnode-mern-liart.vercel.app/) · [API](https://hashnode-api-qg3d.onrender.com/api/posts) · [Health](https://hashnode-api-qg3d.onrender.com/health)
+
 An independent MERN capstone for writing and discovering technical articles. Readers can search by title, browse tags and author profiles, and read highlighted Markdown. Authors get a private dashboard, draft and publication controls, a split-screen Markdown editor and editable profiles. The public feed and counts use MongoDB records.
 
 [PRD audit and grading evidence](docs/COMPLIANCE.md) · [Test report](docs/TESTING.md) · [Deployment](#deployment)
@@ -216,7 +218,7 @@ Playwright starts its own Express instance on 5098 and Vite on 5198. Keep these 
 
 ## Deployment
 
-No deployment is included. Get repository and account approval first. Use only plans the owner has approved. Never paste database passwords or JWT secrets into Git, client code or screenshots.
+The frontend runs on Vercel Hobby. The free Render web service connects to a separate Atlas free cluster. Keep the production origin synchronized with the Vercel domain. Never paste database passwords or JWT secrets into Git, client code or screenshots.
 
 1. **Atlas** — Create a persistent cluster and database user limited to read/write on the application database. In Network Access allow the backend service's outbound addresses. Store the SRV connection string only in Render. Encode credentials correctly and include the application database path. See [Atlas connection requirements](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/).
 2. **Render** — Import the approved repository using [render.yaml](render.yaml) or configure a Node web service rooted at server. Use Node 24, `npm ci --omit=dev`, `npm start`, and /health. Enter MONGODB_URI and the exact HTTPS Vercel origin as CLIENT_ORIGIN. The blueprint generates the signing secret. For manual setup supply a separate random signing key. Verify the proxy count before trusting forwarded IPs. Never use the development launcher on Render. See [Render web services](https://render.com/docs/web-services) and [Express proxy guidance](https://expressjs.com/en/guide/behind-proxies.html).
@@ -229,5 +231,5 @@ No deployment is included. Get repository and account approval first. Use only p
 - The rate limiter is per process. Use a shared store for multiple replicas. The feed and private editor load full post lists. Pagination and uploads are optional future work.
 - The tag directory includes zero-count tags, including names introduced in drafts. Draft titles and bodies remain private. Use HTTPS image URLs in production. The deployment policy blocks insecure images.
 - Drafts require explicit saves. Unsaved work does not survive session expiry. Legacy articles without publication timestamps use creation time.
-- Hosted persistence, custom domain settings and public URLs are pending account setup.
+- The free Render service can take a minute to wake after inactivity. The deployment uses provider domains.
 
