@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.local/
+*.log
+dist/
+test-results/
+playwright-report/
+coverage/
+.vercel/
+*.pem
+*.key
+.DS_Store

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" fill="none">
+ <defs>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#203436" opacity=".34"/></pattern>
+  <pattern id="lines" width="4" height="4" patternTransform="rotate(-24)" patternUnits="userSpaceOnUse"><path d="M0 0V4" stroke="#FDFCF9" stroke-width="1.5"/></pattern>
+  <path id="star" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13" fill="#FDFCF9"/>
+  <g id="leaf" stroke="#203436" stroke-width="2" stroke-linejoin="round">
+   <path d="M0 9 -153-28 -135-139 Q-64-145 0-100Z" fill="#D9B58C"/>
+   <path d="M0 1Q-54-39-145-36L-131-147Q-58-150 0-102Z" fill="#F5E9D8"/>
+   <path d="M0 1Q-54-39-145-36L-131-147Q-58-150 0-102Z" fill="url(#dots)"/>
+   <path d="M0-4 Q-47-43-144-42M0-9 Q-56-52-143-48M0-15 Q-70-60-142-54" stroke-width="1"/>
+   <path d="M0-9Q-52-58-139-54L-122-163Q-48-156 0-107Z" fill="#FDFCF9"/>
+   <path d="M0-9Q-24-32-48-40L-39-137Q-22-129 0-107Z" fill="url(#dots)" stroke="none"/>
+  </g>
+ </defs>
+ <g stroke="#F6F4EE" stroke-width="1" opacity=".72">
+  <ellipse cx="260" cy="165" rx="248" ry="92" transform="rotate(-24 260 165)"/>
+  <ellipse cx="260" cy="165" rx="223" ry="125" transform="rotate(17 260 165)" stroke-dasharray="3 5"/>
+  <circle cx="260" cy="165" r="151" opacity=".55"/>
+ </g>
+ <circle cx="324" cy="123" r="89" fill="#D9B58C"/>
+ <circle cx="324" cy="123" r="89" fill="url(#dots)"/>
+ <circle cx="112" cy="228" r="56" fill="url(#lines)"/>
+ <g transform="translate(249 271) rotate(-9)">
+  <path d="M-157-33 0-4 154-34 158-21 7 23H-9L-161-21Z" fill="#203436" stroke="#D9B58C" stroke-width="3"/>
+  <use href="#leaf"/><use href="#leaf" transform="scale(-1 1)"/>
+  <path d="M60-60 85-70 90-16 76-22 66-9Z" fill="#2F6F6D" stroke="#203436" stroke-width="2"/>
+  <g transform="matrix(1 .28 -.12 .95 -74 -100)" stroke="#245957" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+   <path d="m-17-13-16 13 16 13M17-13 33 0 17 13M6-24-6 24"/>
+  </g>
+  <g stroke-width="5" stroke-linecap="round" transform="matrix(1 -.4 .1 1 29 -108)">
+   <path d="M0 0h40M12 30h31M0 60h28" stroke="#245957"/>
+   <path d="M12 15h21m11 0h27M24 45h41" stroke="#B2865B"/>
+   <path d="M52 0h18M54 30h26" stroke="#4F8A83"/>
+  </g>
+ </g>
+ <use href="#star" x="109" y="79"/><use href="#star" x="454" y="186"/><use href="#star" x="185" y="36"/>
+ <circle cx="61" cy="189" r="6" fill="#D9B58C"/><circle cx="411" cy="47" r="5" fill="#FDFCF9"/>
+ <g stroke="#F6F4EE" stroke-width="2"><path d="M35 110h14m-7-7v14m386 121h14m-7-7v14"/></g>
+</svg>
